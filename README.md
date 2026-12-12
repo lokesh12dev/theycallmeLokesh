@@ -58,3 +58,9 @@ Shoe forge, Forge Discord, 3D lobby. Each links out to its live site.
   same site on http://localhost:8000/ with the file-backed guestbook.
 - Redeploy after changes: `vercel deploy --prod` from this folder, or push to
   `main` if the GitHub repo is connected to the Vercel project.
+- **Bundle naming (important):** `assets/index-lokesh-v<N>.js` (entry) and
+  `assets/index-lokesh-sb-v<N>.js` (Supabase chunk) are coupled — the chunk
+  statically imports the entry by filename, and the entry dynamically imports
+  the chunk. Bump `<N>` on BOTH files together whenever either file's content
+  changes, update the references in `index.html` and `vercel.json`, and never
+  rename one without the other (immutable caching depends on it).
