@@ -181,7 +181,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-v3.js",
+      "source": "/assets/index-lokesh-v8.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-sb-v3.js",
+      "source": "/assets/index-lokesh-sb-v8.js",
       "headers": [
         {
           "key": "Cache-Control",
