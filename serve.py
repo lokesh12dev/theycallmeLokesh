@@ -195,6 +195,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
+        url_path = urllib.parse.urlparse(self.path).path
+        if url_path.startswith(("/assets/", "/projects/", "/basis/", "/fonts/")):
+            self.send_header("Cache-Control", "public, max-age=86400")
         super().end_headers()
 
     def log_message(self, fmt, *args):

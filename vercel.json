@@ -1,20 +1,328 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/rest/v1/guestbook", "destination": "/api/guestbook" },
-    { "source": "/favicon.ico", "destination": "/favicon/favicon-32x32.png" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/garden", "destination": "/index.html" },
-    { "source": "/residency", "destination": "/index.html" },
-    { "source": "/namma-forge", "destination": "/index.html" },
-    { "source": "/movieverse", "destination": "/index.html" },
-    { "source": "/forge-music", "destination": "/index.html" },
-    { "source": "/forge-clip", "destination": "/index.html" },
-    { "source": "/forge-clone", "destination": "/index.html" },
-    { "source": "/youcan", "destination": "/index.html" },
-    { "source": "/forge-fitness", "destination": "/index.html" },
-    { "source": "/shoe-forge", "destination": "/index.html" },
-    { "source": "/forge-discord", "destination": "/index.html" },
-    { "source": "/3d-lobby", "destination": "/index.html" }
+    {
+      "source": "/rest/v1/guestbook",
+      "destination": "/api/guestbook"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon/favicon-32x32.png"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/garden",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/residency",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/namma-forge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/movieverse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forge-music",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forge-clip",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forge-clone",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/youcan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forge-fitness",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shoe-forge",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forge-discord",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/3d-lobby",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/UbuntuMono-Bold-DxhZaSCb.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/UbuntuSansMono-Regular-D3c4Oc8H.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/aura-explosion-CDa6PXFo.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/aura-explosion-loop-C2YsxrOy.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/aura-pre-transformation-BgIg26RG.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fbm-CUmWNnaw.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/guestbook-scene-BsNerb32.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/index-0f4275b7.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/index-CFgxtvrY.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/index-D3FYv9Ve.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/intro-soundtrack-DXw1Fa7g.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/loading-scene-7mShK7EA.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/man-DHhk_mFv.glb",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/random-_2KeTbFY.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/roof-tile-color-BZD2iLym.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/roof-tile-normal-gl-DYk3HLup.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/scene-DvniDUVd.glb",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/screaming-1-DEsN6Lis.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/screaming-2-BAGqu0E2.mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/screen-3d-lobby.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/smoke-Cwt_4LzI.avif",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/ubuntu_mono_bold-7uC9hlwW.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/ubuntu_sans_mono_regular-YIX8WHQo.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/projects/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/basis/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/favicon/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
