@@ -1,0 +1,7 @@
+guestbook.local.json
+__pycache__/
+*.pyc
+.caps/
+*.log
+.vercel/
+.DS_Store

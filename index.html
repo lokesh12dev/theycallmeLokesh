@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no"
+    />
+    <title>They Call Me Lokesh :: Software Engineer & Developer</title>
+    <meta
+      name="title"
+      content="They Call Me Lokesh :: Software Engineer & Developer"
+    />
+    <meta
+      name="description"
+      content="The portfolio of M. Lokesh, a Software Engineer building high-performance digital experiences through interactive design and advanced front-end engineering"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://theycallmelokesh.vercel.app/" />
+    <meta
+      property="og:title"
+      content="They Call Me Lokesh :: Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Software Engineer building high-performance digital experiences through interactive design and advanced front-end engineering"
+    />
+    <meta
+      property="og:image"
+      content="./assets/og_image.jpg"
+    />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://theycallmelokesh.vercel.app/" />
+    <meta
+      property="twitter:title"
+      content="They Call Me Lokesh :: Software Engineer"
+    />
+    <meta
+      property="twitter:description"
+      content="Designing and developing the next generation of web experiences."
+    />
+    <meta
+      property="twitter:image"
+      content="./assets/og_image.jpg"
+    />
+
+    <script>
+      history.scrollRestoration = "manual"
+    </script>
+    <style>
+      #lokesh-loader-wrapper {
+        position: fixed;
+        inset: 0;
+        background-color: #000;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #lokesh-loader-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      #lokesh-loader {
+        filter: blur(20px);
+        outline: none;
+        object-fit: contain;
+      }
+      #lokesh-loader-caption {
+        position: absolute;
+        top: 10%;
+        left: 0;
+        z-index: 1001;
+        padding: 12px 16px;
+        color: #30383e;
+        line-height: 1.4;
+        max-width: 240px;
+        opacity: 0;
+      }
+      #lokesh-loader-text {
+        opacity: 0;
+        color: #566e7f;
+        position: fixed;
+        top: auto;
+        bottom: 10%;
+        z-index: 1001;
+        max-width: 400px;
+      }
+      .lokesh-highlight {
+        color: #7f9eb3;
+      }
+      #lokesh-loader-percentage {
+        color: #d9eaf5;
+      }
+      #enter-cta {
+        margin-top: 48px;
+        padding: 14px 48px;
+        background-color: transparent;
+        color: #d9eaf5;
+        position: relative;
+        cursor: pointer;
+        letter-spacing: 0.1em;
+        transition: opacity 1s ease;
+      }
+      #enter-cta:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      #enter-cta span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.1);
+        transition: background-color 0.3s ease;
+      }
+      #enter-cta:not(:disabled):hover span {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+      #enter-cta span:nth-child(1) {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+      }
+      #enter-cta span:nth-child(2) {
+        top: 0;
+        left: auto;
+        right: 0;
+        width: 1px;
+        height: 100%;
+      }
+      #enter-cta span:nth-child(3) {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+      }
+      #enter-cta span:nth-child(4) {
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 100%;
+      }
+
+      #enter-cta span:before {
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 2px;
+        background-color: white;
+        content: "";
+        position: absolute;
+      }
+      #enter-cta span:nth-child(3):before {
+        left: auto;
+        right: 0;
+      }
+      #enter-cta span:nth-child(4):before {
+        top: auto;
+        bottom: 0;
+      }
+      @media (max-width: 768px) {
+        #lokesh-loader-text {
+          left: 32px;
+          right: 32px;
+          width: auto;
+          max-width: none;
+          font-size: 14px;
+        }
+        #lokesh-loader-caption {
+          top: 0;
+          font-size: 14px;
+        }
+      }
+      @media (orientation: portrait) and (min-width: 769px) {
+        #lokesh-loader {
+          width: 100vw;
+          height: auto;
+        }
+        #lokesh-loader-text {
+          right: 0;
+        }
+      }
+      @media (orientation: landscape) {
+        #lokesh-loader {
+          width: auto;
+          height: 100vh;
+        }
+        #lokesh-loader-text {
+          right: calc(50% - 50vh);
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CLAoWNif.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D3FYv9Ve.css">
+  </head>
+  <body style="background-color: #000">
+    <div id="lokesh-loader-wrapper">
+      <div id="lokesh-loader-wrap">
+        <div id="lokesh-loader-caption" data-font-bold>
+          <p>[[</p>
+          <p>&nbsp;&nbsp;&nbsp;[<span class="lokesh-highlight">loading</span>]</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;]]]</p>
+          <p>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
+              id="lokesh-loader-percentage"
+              >00%</span
+            >]
+          </p>
+          <p>&nbsp;&nbsp;[[[][]</p>
+        </div>
+        <img
+          id="lokesh-loader"
+          alt="They Call Me Lokesh"
+          src="./loader.avif"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <div id="lokesh-loader-text" data-font-bold>
+      <p>Technology accelerates time.</p>
+      <p>Emotions slow it down, transmuting it into memory.</p>
+      <p style="margin-top: 16px">I'm a Software Engineer.</p>
+      <p style="margin-top: 32px" class="lokesh-highlight">
+        They call me Lokesh.
+      </p>
+
+      <button id="enter-cta" disabled>
+        ENTER <span></span><span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="root"></div>
+    <div
+      id="local-server-note"
+      hidden
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        color: #7f9eb3;
+        font-family: 'ubuntu-mono', monospace;
+        font-size: 15px;
+        line-height: 1.6;
+        letter-spacing: 0.09em;
+        text-align: center;
+        padding: 24px;
+      "
+    >
+      <div>
+        This experience needs a local server.<br />
+        Double-click <b>start.command</b> in the site folder,<br />
+        then open <b>http://localhost:8000/</b>
+      </div>
+    </div>
+    <script>
+      if (location.protocol === "file:") {
+        document.getElementById("local-server-note").hidden = false;
+      }
+      try {
+        var c = document.createElement("canvas");
+        var webglOK = !!(
+          window.WebGLRenderingContext &&
+          (c.getContext("webgl2") || c.getContext("webgl"))
+        );
+        if (!webglOK) {
+          var d = document.createElement("div");
+          d.style.cssText =
+            "position:fixed;left:16px;right:16px;bottom:16px;z-index:3000;background:#000;color:#d9eaf5;border:1px solid #7f9eb3;padding:16px 20px;font-family:monospace;font-size:14px;line-height:1.6;text-align:center";
+          d.textContent =
+            "This experience needs WebGL. Please open it in a current Chrome, Edge, Firefox or Safari with hardware acceleration enabled.";
+          document.body.appendChild(d);
+        }
+      } catch (e) {}
+    </script>
+  </body>
+</html>

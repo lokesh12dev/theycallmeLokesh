@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/rest/v1/guestbook", "destination": "/api/guestbook" },
+    { "source": "/favicon.ico", "destination": "/favicon/favicon-32x32.png" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/garden", "destination": "/index.html" },
+    { "source": "/residency", "destination": "/index.html" },
+    { "source": "/namma-forge", "destination": "/index.html" },
+    { "source": "/movieverse", "destination": "/index.html" },
+    { "source": "/forge-music", "destination": "/index.html" },
+    { "source": "/forge-clip", "destination": "/index.html" },
+    { "source": "/forge-clone", "destination": "/index.html" },
+    { "source": "/youcan", "destination": "/index.html" },
+    { "source": "/forge-fitness", "destination": "/index.html" },
+    { "source": "/shoe-forge", "destination": "/index.html" },
+    { "source": "/forge-discord", "destination": "/index.html" },
+    { "source": "/3d-lobby", "destination": "/index.html" }
+  ]
+}
