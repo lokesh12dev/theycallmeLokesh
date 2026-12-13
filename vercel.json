@@ -172,7 +172,7 @@
       ]
     },
     {
-      "source": "/assets/guestbook-scene-BsNerb32.avif",
+      "source": "/assets/guestbook-scene-lokesh1.avif",
       "headers": [
         {
           "key": "Cache-Control",
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-v17.js",
+      "source": "/assets/index-lokesh-v18.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-sb-v17.js",
+      "source": "/assets/index-lokesh-sb-v18.js",
       "headers": [
         {
           "key": "Cache-Control",
