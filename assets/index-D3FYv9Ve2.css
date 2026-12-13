@@ -2,3 +2,10 @@
 
 @media (max-height:520px){#lokesh-loader-caption{top:1%;font-size:12px;line-height:1.25}#lokesh-loader-caption p{margin:0}#lokesh-loader-text{bottom:5%}#lokesh-loader-text p{margin-top:6px!important}}
 @media (max-width:768px){input,textarea,select{font-size:16px}}
+
+/* mobile full-screen guardrails: dvh checker, safe-area frame, no h-overflow (desktop unaffected) */
+html,body{overflow-x:hidden;overflow-x:clip}
+html{overscroll-behavior:none}
+*{-webkit-tap-highlight-color:transparent}
+#app-height-checker{height:100dvh!important}
+[data-name="app-frame"]{height:auto;width:auto;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px)}
