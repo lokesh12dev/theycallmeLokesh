@@ -198,6 +198,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url_path = urllib.parse.urlparse(self.path).path
         if url_path.startswith(("/assets/", "/projects/", "/basis/", "/fonts/")):
             self.send_header("Cache-Control", "public, max-age=86400")
+        elif url_path == "/" or url_path.endswith(".html"):
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def log_message(self, fmt, *args):
