@@ -69,6 +69,17 @@
       history.scrollRestoration = "manual"
     </script>
     <style>
+      #local-server-note[hidden] { display: none !important; }
+      @keyframes intro-in {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #lokesh-loader-caption, #lokesh-loader-text {
+          animation: intro-in 280ms ease-out;
+        }
+      }
+      #intro-retry { color: #d9eaf5; margin-left: 16px; text-decoration: underline; }
       #lokesh-loader-wrapper {
         position: fixed;
         inset: 0;
@@ -96,11 +107,9 @@
         color: #30383e;
         line-height: 1.4;
         max-width: 240px;
-        opacity: 0;
       }
       #lokesh-loader-text {
-        opacity: 0;
-        color: #566e7f;
+        color: #94afc2;
         position: fixed;
         top: auto;
         bottom: 10%;
@@ -121,11 +130,14 @@
         position: relative;
         cursor: pointer;
         letter-spacing: 0.1em;
-        transition: opacity 1s ease;
+        transition: opacity .15s ease, background-color .15s ease;
+        touch-action: manipulation;
+        min-width: 158px;
       }
       #enter-cta:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+        opacity: .85;
+        background: #ffffff12;
+        cursor: progress;
       }
       #enter-cta span {
         position: absolute;
@@ -211,25 +223,27 @@
           height: 100vh;
         }
         #lokesh-loader-text {
-          right: calc(50% - 50vh);
+          right: max(24px, 50% - 50vh);
         }
       }
     </style>
+    <link rel="stylesheet" crossorigin href="./assets/index-D3FYv9Ve2.css">
+    <link rel="preload" href="./fonts/UbuntuMono/UbuntuMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./loader.avif" as="image" fetchpriority="high">
+    <script defer src="./assets/audio-wake.js"></script>
+    <script type="module" crossorigin fetchpriority="high" src="./assets/index-lokesh-v21.js"></script>
     <link rel="preload" href="./assets/scene-DvniDUVd.glb" as="fetch" crossorigin fetchpriority="high" />
     <link rel="preload" href="./assets/man-DHhk_mFv.glb" as="fetch" crossorigin />
     <link rel="preload" href="./assets/intro-soundtrack-DXw1Fa7g.mp3" as="fetch" crossorigin fetchpriority="low" />
     <link rel="preload" href="./basis/basis_transcoder.js" as="fetch" crossorigin />
     <link rel="preload" href="./basis/basis_transcoder.wasm" as="fetch" crossorigin />
-    <script src="./assets/audio-wake.js"></script>
-    <script type="module" crossorigin src="./assets/index-lokesh-v20.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D3FYv9Ve2.css">
   </head>
   <body style="background-color: #000">
     <div id="lokesh-loader-wrapper">
       <div id="lokesh-loader-wrap">
         <div id="lokesh-loader-caption" data-font-bold>
           <p>[[</p>
-          <p>&nbsp;&nbsp;&nbsp;[<span class="lokesh-highlight">loading</span>]</p>
+          <p>&nbsp;&nbsp;&nbsp;[<span class="lokesh-highlight" id="intro-status" role="status">loading</span>]</p>
           <p>&nbsp;&nbsp;&nbsp;&nbsp;]]]</p>
           <p>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span
@@ -255,9 +269,10 @@
         They call me Lokesh.
       </p>
 
-      <button id="enter-cta" disabled>
+      <button id="enter-cta" type="button">
         ENTER <span></span><span></span><span></span><span></span>
       </button>
+      <a id="intro-retry" hidden href="">Retry</a>
     </div>
     <div id="root"></div>
     <div
@@ -287,6 +302,52 @@
       </div>
     </div>
     <script>
+      // Take one tap even while the module is downloading. Only enter after
+      // the renderer has warmed up every scene, including on cached loads.
+      window.portfolioIntro = (() => {
+        const button = document.getElementById("enter-cta");
+        const status = document.getElementById("intro-status");
+        const counter = document.getElementById("lokesh-loader-percentage");
+        const retryLink = document.getElementById("intro-retry");
+        let requested = false, entered = false, enterScene, last = 0;
+        function enter() {
+          if (!requested || !enterScene || entered) return;
+          entered = true;
+          enterScene();
+        }
+        button.addEventListener("click", () => {
+          requested = true;
+          button.disabled = true;
+          button.firstChild.textContent = "ENTERING…";
+          enter();
+        }, { once: true });
+        function retry() {
+          if (enterScene) return;
+          retryLink.hidden = false;
+        }
+        const slow = setTimeout(retry, 15000);
+        window.addEventListener("error", event => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === "module") retry();
+        }, true);
+        return {
+          retry,
+          progress(value) {
+            const next = Math.min(99, Math.round(value));
+            if (enterScene || next <= last) return;
+            counter.textContent = next + "%";
+            last = next;
+          },
+          ready(callback) {
+            if (enterScene) return;
+            clearTimeout(slow);
+            retryLink.hidden = true;
+            enterScene = callback;
+            counter.textContent = "100%";
+            status.textContent = "ready";
+            queueMicrotask(enter);
+          }
+        };
+      })();
       if (location.protocol === "file:") {
         document.getElementById("local-server-note").hidden = false;
       }

@@ -14,6 +14,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/uthandi",
+      "destination": "/index.html"
+    },
+    {
       "source": "/garden",
       "destination": "/index.html"
     },
@@ -181,7 +185,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-v20.js",
+      "source": "/assets/index-lokesh-v21.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -190,7 +194,7 @@
       ]
     },
     {
-      "source": "/assets/index-lokesh-sb-v20.js",
+      "source": "/assets/index-lokesh-sb-v21.js",
       "headers": [
         {
           "key": "Cache-Control",
